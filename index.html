@@ -180,8 +180,9 @@ input{font:400 16px/1.4 "Mitr","Leelawadee UI",sans-serif;color:var(--ink);backg
 .end .sub{color:var(--mut);margin-top:4px}
 
 /* หน้าหลังบ้าน */
-.adm{flex:1;width:min(920px,100%);margin:0 auto;padding:8px 20px 40px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:22px 44px;align-items:center;justify-content:center}
-.adm img{width:100%;aspect-ratio:1080/1500;border-radius:22px;background:var(--lime)}
+.adm{flex:1;width:min(920px,100%);margin:0 auto;padding:8px 20px 40px;display:grid;grid-template-columns:minmax(0,430px) minmax(250px,340px);gap:22px 36px;align-items:center;justify-content:center}
+.adm img{width:min(100%,max(230px,calc((100dvh - 110px)*.72)));margin-inline:auto;aspect-ratio:1080/1500;border-radius:22px;background:var(--lime)}
+.adm .big{display:grid;place-items:center;text-decoration:none}
 .adm h1{font-size:clamp(28px,4.5vw,40px)}
 .adm p{font-size:18px;font-weight:400;margin:8px 0 0}
 .adm .url{color:var(--lime);overflow-wrap:anywhere;user-select:all;margin-bottom:24px}
@@ -203,7 +204,7 @@ input{font:400 16px/1.4 "Mitr","Leelawadee UI",sans-serif;color:var(--ink);backg
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:640px){
  .btns>*{flex:1 1 auto}
- .adm{grid-template-columns:minmax(0,1fr);padding-inline:16px;align-content:start}.adm img{max-width:430px;margin:0 auto}.adm .url{margin-bottom:18px}
+ .adm{grid-template-columns:minmax(0,1fr);padding-inline:16px;align-content:start}.adm img{width:min(100%,430px,max(230px,calc((100dvh - 320px)*.72)))}.adm .url{margin-bottom:18px}
  .vw{grid-template-columns:minmax(0,1fr);gap:12px;padding:4px 14px 12px}.src{font-size:15px;max-height:34vh}.src li{padding-inline-start:38px}.src li::before{width:26px}
  #step header{padding-inline-start:16px}#step footer{padding:10px 14px 16px;gap:8px}#step footer span{flex-basis:100%}#step footer button{flex:1;padding-inline:10px}.note{min-height:0;font-size:17px}
  .foot{grid-template-columns:minmax(0,1fr);padding:14px 16px 18px}.foot .big{width:100%;min-width:0}
@@ -227,7 +228,7 @@ const TOPICS={io:{b:'io',c:'#ff8f61'},var:{b:'var',c:'#58c4fb'},if:{b:'if',c:'#f
 const KW={INPUT:'รับค่า',OUTPUT:'แสดงผล',IF:'ถ้า',THEN:'แล้ว',ELSE:'ถ้าไม่ใช่',ENDIF:'จบถ้า',FOR:'ทำซ้ำ',TO:'ถึง',STEP:'ทีละ',NEXT:'รอบต่อไป',WHILE:'ตราบใดที่',DO:'ให้ทำ',ENDWHILE:'วนกลับ',REPEAT:'เริ่มทำซ้ำ',UNTIL:'จนกว่า',AND:'และ',OR:'หรือ',NOT:'ไม่',MOD:'หารเอาเศษ',DIV:'หารไม่เอาเศษ',PROCEDURE:'ชุดคำสั่ง',ENDPROCEDURE:'จบชุดคำสั่ง',CALL:'เรียกใช้',FUNCTION:'ฟังก์ชัน',ENDFUNCTION:'จบฟังก์ชัน',RETURN:'ส่งกลับ'};
 const kw=(s,q='')=>s.replace(/^(\s*NEXT) .+$/gm,'$1').replace(/"[^"]*"|\b[A-Z]{2,}\b/g,t=>KW[t]?q+KW[t]+q:t);
 const GLOSS={INPUT:'รอให้คนพิมพ์ แล้วเก็บไว้',OUTPUT:'แสดงบนหน้าจอ',':=':'หยิบของทางขวา ใส่กล่องทางซ้าย',DIV:'หารแล้วเอาแค่จำนวนเต็ม',PROCEDURE:'ชุดคำสั่งที่ตั้งชื่อไว้',ENDPROCEDURE:'จบส่วนของ ชุดคำสั่ง',FUNCTION:'ชุดคำสั่งที่ส่งคำตอบกลับมา',ENDFUNCTION:'จบส่วนของ ฟังก์ชัน',RETURN:'ส่งคำตอบกลับไปให้คนที่เรียก',CALL:'สั่งชุดคำสั่งให้ทำงาน',IF:'ถามก่อนว่าจริงไหม',THEN:'ถ้าจริง ทำบรรทัดข้างล่าง',ELSE:'ถ้าข้างบนไม่จริง ทำส่วนนี้แทน',ENDIF:'จบส่วนของ ถ้า',FOR:'ทำซ้ำตามจำนวนรอบ',TO:'นับไปจนถึงเลขนี้',STEP:'เปลี่ยนค่าทีละเท่านี้',NEXT:'กลับขึ้นไปทำรอบถัดไป',WHILE:'ทำซ้ำไปเรื่อย ๆ ขณะที่ยังจริง',DO:'ทำบรรทัดข้างล่าง',ENDWHILE:'กลับไปถามใหม่ข้างบน',REPEAT:'ทำบรรทัดข้างล่างซ้ำไปเรื่อย ๆ',UNTIL:'หยุดเมื่อข้อนี้จริง',MOD:'เศษที่เหลือจากการหาร',AND:'ต้องจริงทั้งสองข้อ',OR:'จริงข้อเดียวก็พอ',NOT:'กลับเป็นตรงข้าม','>':'มากกว่า','<':'น้อยกว่า','>=':'มากกว่าหรือเท่ากับ','<=':'น้อยกว่าหรือเท่ากับ','=':'เท่ากับ','<>':'ไม่เท่ากับ','*':'คูณ','/':'หาร'};
-const HEAD={mean:'บรรทัดนี้หมายความว่าอะไร',pick:'ข้อไหนเขียนถูก',fill:'เติมคำที่หายไป',trace:'หน้าจอแสดงอะไร'};
+const HEAD={mean:'บรรทัดนี้หมายความว่าอะไร',pick:'ข้อไหนเขียนถูก',fill:'เติมช่องว่าง',trace:'หน้าจอแสดงอะไร'};
 
 /* ---------- ตัวรัน Pseudocode ----------
    run(โค้ด, ค่าที่ป้อน, จำนวนขั้นสูงสุด) คืน {steps, out, done | err | wait | over}
@@ -434,7 +435,7 @@ function run(src,ins=[],max=500){
 
 /* ---------- โจทย์ Pseudocode ----------
    ทุกข้อสั้นและตอบได้เร็ว: โค้ดไม่เกิน 4 บรรทัด เลขที่ต้องคิดเป็นเลขน้อย มี 3 ตัวเลือก
-   t: trace = หน้าจอแสดงอะไร   fill = เติมคำที่หายไป   pick = เลือกโค้ดที่ถูก   mean = เลือกความหมาย
+   t: trace = หน้าจอแสดงอะไร   fill = เติมช่องว่าง (คำขึ้นต้นบรรทัดต้องเห็นเสมอ ช่องว่างอยู่ข้างหลัง)   pick = เลือกโค้ดที่ถูก   mean = เลือกความหมาย
    a: คำตอบ   x: ตัวหลอก 2 ตัว   why: คำอธิบาย   h: หัวข้อโจทย์ถ้าไม่ใช้แบบปกติ   in: ค่าที่มีคนพิมพ์
    เลขชุด 1 ถึง 99,999 แต่ละเลขได้ 10 ข้อ และไม่มีข้อไหนซ้ำกับเลขอื่น
    MIX คือ 10 ช่อง แต่ละช่องมีหลายแบบ: [จำนวนค่าที่เลือกได้ของแต่ละตัวแปร, ฟังก์ชันสร้างโจทย์]
@@ -463,8 +464,8 @@ const MIX=[
  [[40,3,300],(v,r,n)=>{const V=ITEM[v],f=r=>`ถ้า${V}${r[1]} ${n+1}`;return{t:'mean',code:`IF ${V} ${REL[r][0]} ${n+1}`,a:f(REL[r]),x:not(REL,r).map(f),why:`${REL[r][0]} แปลว่า ${REL[r][1]}`}}],
  [[40,3,300],(v,r,n)=>{const V=ITEM[v];return{t:'fill',q:`ถ้า${V}${REL[r][1]} ${n+1}`,code:`IF ${V} ____ ${n+1}`,a:REL[r][0],x:not(REL,r).map(r=>r[0]),why:`${REL[r][0]} แปลว่า ${REL[r][1]}`}}]]},
 {les:'order',t:[
- [[40,3,2,210],(v,k,r,n)=>{const V=ITEM[v],W=['เยอะ','น้อย'][r],a=['IF','OUTPUT','ENDIF'][k];n++;return{t:'fill',q:`ถ้า${V}${REL[r][1]} ${n} ให้แสดงคำว่า ${W}`,code:line(`IF ${V} ${REL[r][0]} ${n}`,`  OUTPUT "${W}"`,'ENDIF').replace(a,'____'),a,x:[['INPUT','OUTPUT'],['INPUT','FOR'],['INPUT','NEXT']][k],why:['จะถามเงื่อนไข ให้ขึ้นต้นด้วย "ถ้า"','อยากให้ขึ้นบนหน้าจอ ใช้ "แสดงผล"','เปิดด้วย "ถ้า" ต้องปิดด้วย "จบถ้า"'][k]}}],
- [[40,2,625],(v,k,n)=>{const V=ITEM[v],P=[`INPUT ${V}`,`${V} = ${V} + ${n+1}`,`OUTPUT ${V}`],i=k*2,a=P[i];P[i]='____';return{t:'fill',h:'บรรทัดไหนหายไป',q:`รับเลขมา บวก ${n+1} แล้วแสดงบนหน้าจอ`,code:line(...P),a,x:[P[2-i],'ENDIF'],why:k?'บวกเสร็จแล้ว ต้อง "แสดงผล" ให้คนเห็น':'ต้อง "รับค่า" มาก่อน จึงจะมีเลขให้บวก'}}]]},
+ [[40,2,2,313],(v,k,r,n)=>{n++;const V=ITEM[v],W=['เยอะ','น้อย'],c=o=>`${V} ${o} ${n}`,ask=c(REL[r][0]),say=`"${W[r]}"`;return{t:'fill',q:`ถ้า${V}${REL[r][1]} ${n} ให้แสดงคำว่า ${W[r]}`,code:line(`IF ${k?ask:'____'}`,`  OUTPUT ${k?'____':say}`,'ENDIF'),a:k?say:ask,x:k?[`"${W[1-r]}"`,V]:[c(REL[1-r][0]),c('=')],why:k?`อยากให้ขึ้นคำว่า ${W[r]} จึงใส่ ${say} ต่อจาก "แสดงผล"`:`${REL[r][0]} แปลว่า ${REL[r][1]}`}}],
+ [[40,2,625],(v,k,n)=>{n++;const V=ITEM[v],[o,p]=k?['-','+']:['+','-'],W=k?'ลบ':'บวก';return{t:'fill',q:`รับเลขมา ${W} ${n} แล้วแสดงบนหน้าจอ`,code:line(`INPUT ${V}`,`${V} = ____`,`OUTPUT ${V}`),a:`${V} ${o} ${n}`,x:[`${V} ${p} ${n}`,String(n)],why:`เอาเลขเดิมใน ${V} มา${W} ${n} แล้วเก็บกลับที่เดิม`}}]]},
 {les:'logic',t:[
  [[40,39,2,9,9],(v,j,k,n,m)=>{const[A,B]=pair(v,j);return{t:'fill',q:k?'จริงแค่ข้อเดียวก็พอ':'ต้องจริงทั้งสองข้อ',code:`IF ${A} > ${n+1} ____ ${B} > ${m+1}`,a:k?'OR':'AND',x:[k?'AND':'OR','NOT'],why:k?'จริงแค่ข้อเดียวก็พอ ใช้ "หรือ"':'ต้องจริงทั้งสองข้อ ใช้ "และ"'}}],
  [[40,39,2,9,9],(v,j,k,n,m)=>{const[A,B]=pair(v,j),L=['ต้องจริงทั้งสองข้อ','จริงแค่ข้อเดียวก็พอ'];return{t:'mean',code:`IF ${A} > ${n+1} ${k?'OR':'AND'} ${B} > ${m+1}`,a:L[k],x:[L[1-k],'ต้องไม่จริงทั้งสองข้อ'],why:k?'"หรือ" จริงข้อเดียวก็พอ':'"และ" ต้องจริงทั้งสองข้อ'}}],
@@ -472,7 +473,8 @@ const MIX=[
 {les:'for',t:[
  [[20,40,9,5],(w,v,l,k)=>{l+=2;return{t:'trace',h:'ข้อความแสดงกี่ครั้ง',code:line(`FOR รอบ = 1 TO ${l}`,`  OUTPUT "${WHO[w]}${['ชอบ','อยากได้','วาด','เห็น','ซื้อ'][k]}${ITEM[v]}"`,'NEXT รอบ'),a:`${l} ครั้ง`,x:['1 ครั้ง',`${l+1} ครั้ง`],why:`นับ 1 ถึง ${l} ได้ ${l} รอบ จึงแสดง ${l} ครั้ง`}}],
  [[5,100,70],(v,s,l)=>{const V=['รอบ','ครั้ง','เลข','วัน','ตา'][v],e=++s+l+2;return{t:'pick',q:`ทำซ้ำ ให้ ${V} นับจาก ${s} ถึง ${e}`,a:`FOR ${V} = ${s} TO ${e}`,x:[`FOR ${V} = ${e} TO ${s}`,`IF ${V} = ${s} TO ${e}`],why:`"ทำซ้ำ" แล้วบอกเลขเริ่ม ${s} ก่อน ตามด้วยเลขจบ ${e}`}}],
- [[2,5,60,60],(k,v,s,l)=>{const V=['รอบ','ครั้ง','เลข','วัน','ตา'][v],e=++s+l+2,a=k?'TO':'FOR';return{t:'fill',q:`นับ ${V} จาก ${s} ถึง ${e}`,code:`FOR ${V} = ${s} TO ${e}`.replace(a,'____'),a,x:k?['OR','AND']:['OUTPUT','INPUT'],why:k?'บอกว่านับไปจนถึงเลขไหน ใช้ "ถึง"':'จะทำหลายรอบ ให้ขึ้นต้นด้วย "ทำซ้ำ"'}}]]},
+ [[5,100,70],(v,s,l)=>{const V=['รอบ','ครั้ง','เลข','วัน','ตา'][v],e=++s+l+2;return{t:'fill',q:`ทำซ้ำ นับ ${V} จาก ${s} ถึง ${e}`,code:`FOR ${V} = ${s} ____ ${e}`,a:'TO',x:['OR','AND'],why:'บอกว่านับไปจนถึงเลขไหน ใช้ "ถึง"'}}]]},
+
 {les:'while',t:[
  [[40,2,625],(v,r,n)=>{const V=ITEM[v];n++;return{t:'mean',code:`WHILE ${V} ${REL[r][0]} ${n}`,a:`ทำซ้ำ ขณะที่${V}${REL[r][1]} ${n}`,x:['ทำแค่ครั้งเดียว',`ทำซ้ำ ${n===1?2:n} รอบ`],why:`"ตราบใดที่" คือทำซ้ำไปเรื่อย ๆ ถ้า${V}ยัง${REL[r][1]} ${n}`}}],
  [[40,1250],(v,n)=>{const V=ITEM[v];n++;return{t:'mean',h:'จะหยุดเมื่อไร',code:line('REPEAT',`  INPUT ${V}`,`UNTIL ${V} = ${n}`),a:`เมื่อ${V}เท่ากับ ${n}`,x:[`เมื่อครบ ${n} รอบ`,`เมื่อ${V}มากกว่า ${n}`],why:`"จนกว่า" บอกว่าจะหยุดเมื่อไร คือเมื่อ${V}เท่ากับ ${n}`}}]]},
@@ -646,7 +648,7 @@ async function poster(){ // รูป QR ที่มีชื่อเกมต
  const c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=1080,H=c.height=1500,m=20,left=(W-41*m)/2,top=292;
  await Promise.all(['600 118px Mitr','400 46px Mitr'].map(f=>document.fonts.load(f,NAME).catch(()=>0)));
  const text=(s,y,w,size,col)=>{x.font=`${w} ${size}px Mitr,"Leelawadee UI","Noto Sans Thai",sans-serif`;x.fillStyle=col;x.fillText(s,W/2,y,W-80)};
- x.textAlign='center';x.fillStyle='#a4dc3f';x.fillRect(0,0,W,H);x.fillStyle='#13211f';x.fillRect(0,H-70,W,70);
+ x.textAlign='center';x.fillStyle='#a4dc3f';x.fillRect(0,0,W,H);x.fillStyle='#6c9a20';x.fillRect(0,H-70,W,70);
  text('เกม'+NAME,164,600,118,'#14200a');text('สแกนเพื่อเล่นในโทรศัพท์',242,400,46,'#14200a');
  x.fillStyle='#fff';x.beginPath();x.roundRect(left,top,41*m,41*m,44);x.fill();
  x.fillStyle='#000';QR.forEach((r,j)=>[...r].forEach((b,i)=>{if(b==='1')x.fillRect(left+(i+4)*m,top+(j+4)*m,m,m)}));
