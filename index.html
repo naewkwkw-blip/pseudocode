@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>เรียงซูโดโค้ด</title>
-<meta name="claude:search" content="A Thai-language quiz game for beginners learning pseudocode: input and output, variables, IF, AND/OR, FOR, WHILE, arrays and procedures. An illustrated cover leads to ten short questions made for phones; every round draws a new multiple-choice set. Commands are written in Thai (รับค่า, แสดงผล, ถ้า...แล้ว), tapping one shows what it means, and code can be stepped through line by line, and a results page celebrates with fireworks. A separate page shows a QR code that opens the game. Dark screen, lime buttons and characters shaped like flowchart symbols.">
+<meta name="claude:search" content="A Thai-language quiz game for beginners learning pseudocode: input and output, variables, IF, AND/OR, FOR, WHILE, arrays and procedures. An illustrated cover leads to ten short questions made for phones; every round draws a new multiple-choice set. Commands are written in Thai (รับค่า, แสดงผล, ถ้า...แล้ว), tapping one shows what it means, and code can be stepped through line by line, and a results page celebrates with fireworks. Dark screen, lime buttons and characters shaped like flowchart symbols.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&display=swap">
@@ -179,13 +179,6 @@ input{font:400 16px/1.4 "Mitr","Leelawadee UI",sans-serif;color:var(--ink);backg
 .end h1{font-size:clamp(30px,6vw,42px)}
 .end .sub{color:var(--mut);margin-top:4px}
 
-/* หน้าหลังบ้าน */
-.adm{flex:1;width:min(920px,100%);margin:0 auto;padding:8px 20px 40px;display:grid;grid-template-columns:minmax(0,430px) minmax(250px,340px);gap:22px 36px;align-items:center;justify-content:center}
-.adm img{width:min(100%,max(230px,calc((100dvh - 110px)*.72)));margin-inline:auto;aspect-ratio:1080/1500;border-radius:22px;background:var(--lime)}
-.adm .big{display:grid;place-items:center;text-decoration:none}
-.adm h1{font-size:clamp(28px,4.5vw,40px)}
-.adm p{font-size:18px;font-weight:400;margin:8px 0 0}
-.adm .url{color:var(--lime);overflow-wrap:anywhere;user-select:all;margin-bottom:24px}
 .end .sub b{color:var(--lime);font-weight:500;display:inline-block}
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:28px}
 .stat div{background:var(--c);border-radius:18px;padding:0 3px 3px;animation:pop .5s cubic-bezier(.3,1.6,.5,1) backwards}
@@ -204,7 +197,6 @@ input{font:400 16px/1.4 "Mitr","Leelawadee UI",sans-serif;color:var(--ink);backg
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:640px){
  .btns>*{flex:1 1 auto}
- .adm{grid-template-columns:minmax(0,1fr);padding-inline:16px;align-content:start}.adm img{width:min(100%,430px,max(230px,calc((100dvh - 320px)*.72)))}.adm .url{margin-bottom:18px}
  .vw{grid-template-columns:minmax(0,1fr);gap:12px;padding:4px 14px 12px}.src{font-size:15px;max-height:34vh}.src li{padding-inline-start:38px}.src li::before{width:26px}
  #step header{padding-inline-start:16px}#step footer{padding:10px 14px 16px;gap:8px}#step footer span{flex-basis:100%}#step footer button{flex:1;padding-inline:10px}.note{min-height:0;font-size:17px}
  .foot{grid-template-columns:minmax(0,1fr);padding:14px 16px 18px}.foot .big{width:100%;min-width:0}
@@ -633,30 +625,6 @@ function cover(){
  <div class="btns"><button class="big" data-go="quiz">เริ่มเล่น</button></div></div>
  <div class="scene dance" role="img" aria-label="ตัวละครสี่ตัวชูป้าย หรือ ถ้า...แล้ว และ ไม่">${[['if','หรือ','OR'],['for','ถ้า...แล้ว','IF THEN'],['var','และ','AND'],['logic','ไม่','NOT']].map(([id,w,k],i)=>`<figure class="d${i+1}"><span>${w}<small>${k}</small></span>${hero(id,'happy')}</figure>`).join('')}</div></main>`}
 
-/* ---------- หลังบ้าน: QR เข้าเกม ----------
-   เปิดด้วยการพิมพ์ #admin ต่อท้ายที่อยู่เว็บ ไม่มีปุ่มไปหน้านี้ในเกม และไม่มีรหัสผ่าน
-   QR คือลาย 33 x 33 ช่องของที่อยู่ SITE แต่ละคำคือหนึ่งแถว ถ้าเปลี่ยน SITE ต้องสร้างลายใหม่ */
-const NAME='เรียงซูโดโค้ด',SITE='https://naewkwkw-blip.github.io/pseudocode/';
-const QR='3x1n5vj 20c2ngh 2vgsqjh 2v8rl99 2vh8dp9 20gt075 3xbl6yn 7obuo 2bqov4w g9lald o0oaut 26m42e3 27pw0y1 vglx0b 3i2xwwy 2u4l5xu 32nnm1e p61sbs 1vtxy87 2en38bn 3qontz7 1srkdkz 3kmyg3x 1xfq7wo 2fq3qbc g3di1 3x1l6jg 20n3e35 2vd2sjc 2vr8r4q 2vbv1nh 2078gao 3x8as62'.split(' ').map(r=>parseInt(r,36).toString(2).padStart(33,'0'));
-function admin(){
- G=null;hideTip();
- app.innerHTML=`<div class="top"><button class="icon" data-go="cover" aria-label="กลับหน้าปก">${ico.back}</button></div>
- <main class="adm"><img alt="QR ของเกม${NAME} สแกนแล้วเปิด ${SITE}"><div><h1>หลังบ้าน</h1><p>QR ของเกม${NAME} ให้คนอื่นสแกนแล้วเล่นในโทรศัพท์ได้เลย</p><p class="url">${SITE.slice(8)}</p>
- <div class="btns">${window.claude?'':`<a class="big" id="qsave" download="QR-เกม${NAME}.png">บันทึกรูป QR</a>`}<button class="ghost" id="qcopy">คัดลอกลิงก์</button></div></div></main>`;
- const img=$('.adm img');poster().then(u=>{img.src=u;if($('#qsave'))$('#qsave').href=u})}
-async function poster(){ // รูป QR ที่มีชื่อเกมติดไปด้วย
- const c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=1080,H=c.height=1500,m=20,left=(W-41*m)/2,top=292;
- await Promise.all(['600 118px Mitr','400 46px Mitr'].map(f=>document.fonts.load(f,NAME).catch(()=>0)));
- const text=(s,y,w,size,col)=>{x.font=`${w} ${size}px Mitr,"Leelawadee UI","Noto Sans Thai",sans-serif`;x.fillStyle=col;x.fillText(s,W/2,y,W-80)};
- x.textAlign='center';x.fillStyle='#a4dc3f';x.fillRect(0,0,W,H);x.fillStyle='#6c9a20';x.fillRect(0,H-70,W,70);
- text('เกม'+NAME,164,600,118,'#14200a');text('สแกนเพื่อเล่นในโทรศัพท์',242,400,46,'#14200a');
- x.fillStyle='#fff';x.beginPath();x.roundRect(left,top,41*m,41*m,44);x.fill();
- x.fillStyle='#000';QR.forEach((r,j)=>[...r].forEach((b,i)=>{if(b==='1')x.fillRect(left+(i+4)*m,top+(j+4)*m,m,m)}));
- text(SITE.slice(8),1172,400,38,'#14200a');
- await Promise.all(['if','for','var','logic'].map((id,i)=>new Promise(ok=>{const p=new Image();p.onload=()=>{x.drawImage(p,134+i*208,1216,188,228);ok()};p.onerror=ok;
-  p.src='data:image/svg+xml,'+encodeURIComponent(hero(id,'happy').replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="188" height="228"').replaceAll('var(--limb)','#2c4742'))})));
- return c.toDataURL('image/png')}
-
 /* ---------- ดูโค้ดทำงานทีละบรรทัด ---------- */
 let S=null,timer;
 function trail(src,ins,max=200){
@@ -688,7 +656,7 @@ function stepsOf(q){ // แถบให้เลือกดูในข้อ�
 /* ---------- เส้นทางและเหตุการณ์ ---------- */
 function route(){
  $$('dialog[open]').forEach(d=>d.close());
- if(location.hash==='#admin')admin();else if(location.hash!=='#quiz')cover();else if(!G||G.end)quizHome();else return;
+ if(location.hash!=='#quiz')cover();else if(!G||G.end)quizHome();else return;
  scrollTo(0,0)}
 function go(id){if(location.hash==='#'+id)route();else location.hash=id}
 const tip=document.createElement('div');tip.id='tip';tip.hidden=true;tip.setAttribute('role','status');document.body.append(tip);
@@ -707,7 +675,6 @@ document.addEventListener('click',e=>{
  else if(b.id==='sprev'){stopAuto();move(-1)}
  else if(b.id==='splay'){if(timer){stopAuto();drawSteps()}else{if(S.i===S.r.steps.length-1)S.i=0;timer=setInterval(()=>move(1),1100);drawSteps()}}
  else if(b.dataset.tab){stopAuto();const t=S.tabs[S.tab=+b.dataset.tab];S.i=0;S.r=trail(t.src,t.ins);drawSteps()}
- else if(b.id==='qcopy')navigator.clipboard.writeText(SITE).then(()=>{b.textContent='คัดลอกแล้ว';setTimeout(()=>b.textContent='คัดลอกลิงก์',1800)},()=>getSelection().selectAllChildren($('.url')));
  else if(b.id==='close')$('#quit').showModal();
  else if(b.id==='stay')$('#quit').close();
  else if(b.id==='leave'){$('#quit').close();go('cover')}
