@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>เรียงซูโดโค้ด</title>
-<meta name="claude:search" content="A Thai-language quiz game for beginners learning pseudocode: input and output, variables, IF, AND/OR/NOT, FOR, WHILE, arrays, procedures and functions. An illustrated cover leads to ten questions; every round draws a new multiple-choice set. Commands are written in Thai (รับค่า, แสดงผล, ถ้า...แล้ว), tapping one shows what it means, and code can be stepped through line by line, and a results page celebrates with fireworks. Dark screen, lime buttons and characters shaped like flowchart symbols.">
+<meta name="claude:search" content="A Thai-language quiz game for beginners learning pseudocode: input and output, variables, IF, AND/OR, FOR, WHILE, arrays and procedures. An illustrated cover leads to ten short questions made for phones; every round draws a new multiple-choice set. Commands are written in Thai (รับค่า, แสดงผล, ถ้า...แล้ว), tapping one shows what it means, and code can be stepped through line by line, and a results page celebrates with fireworks. A separate page shows a QR code that opens the game. Dark screen, lime buttons and characters shaped like flowchart symbols.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&display=swap">
@@ -178,6 +178,13 @@ input{font:400 16px/1.4 "Mitr","Leelawadee UI",sans-serif;color:var(--ink);backg
 @keyframes wave{from{transform:rotate(-20deg)}to{transform:rotate(16deg)}}
 .end h1{font-size:clamp(30px,6vw,42px)}
 .end .sub{color:var(--mut);margin-top:4px}
+
+/* หน้าหลังบ้าน */
+.adm{flex:1;width:min(920px,100%);margin:0 auto;padding:8px 20px 40px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:22px 44px;align-items:center;justify-content:center}
+.adm img{width:100%;aspect-ratio:1080/1500;border-radius:22px;background:var(--lime)}
+.adm h1{font-size:clamp(28px,4.5vw,40px)}
+.adm p{font-size:18px;font-weight:400;margin:8px 0 0}
+.adm .url{color:var(--lime);overflow-wrap:anywhere;user-select:all;margin-bottom:24px}
 .end .sub b{color:var(--lime);font-weight:500;display:inline-block}
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:28px}
 .stat div{background:var(--c);border-radius:18px;padding:0 3px 3px;animation:pop .5s cubic-bezier(.3,1.6,.5,1) backwards}
@@ -196,6 +203,7 @@ input{font:400 16px/1.4 "Mitr","Leelawadee UI",sans-serif;color:var(--ink);backg
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:640px){
  .btns>*{flex:1 1 auto}
+ .adm{grid-template-columns:minmax(0,1fr);padding-inline:16px;align-content:start}.adm img{max-width:430px;margin:0 auto}.adm .url{margin-bottom:18px}
  .vw{grid-template-columns:minmax(0,1fr);gap:12px;padding:4px 14px 12px}.src{font-size:15px;max-height:34vh}.src li{padding-inline-start:38px}.src li::before{width:26px}
  #step header{padding-inline-start:16px}#step footer{padding:10px 14px 16px;gap:8px}#step footer span{flex-basis:100%}#step footer button{flex:1;padding-inline:10px}.note{min-height:0;font-size:17px}
  .foot{grid-template-columns:minmax(0,1fr);padding:14px 16px 18px}.foot .big{width:100%;min-width:0}
@@ -425,76 +433,59 @@ function run(src,ins=[],max=500){
 /* ---------- จบตัวรัน ---------- */
 
 /* ---------- โจทย์ Pseudocode ----------
-   ทุกข้อเป็นแบบเลือกคำตอบ 3 ตัวเลือก
-   t: trace = หน้าจอแสดงอะไร   fill = เติมคำที่หายไป   pick = เลือกโค้ดที่ถูก   mean = เลือกคำแปลไทย
+   ทุกข้อสั้นและตอบได้เร็ว: โค้ดไม่เกิน 4 บรรทัด เลขที่ต้องคิดเป็นเลขน้อย มี 3 ตัวเลือก
+   t: trace = หน้าจอแสดงอะไร   fill = เติมคำที่หายไป   pick = เลือกโค้ดที่ถูก   mean = เลือกความหมาย
    a: คำตอบ   x: ตัวหลอก 2 ตัว   why: คำอธิบาย   h: หัวข้อโจทย์ถ้าไม่ใช้แบบปกติ   in: ค่าที่มีคนพิมพ์
    เลขชุด 1 ถึง 99,999 แต่ละเลขได้ 10 ข้อ และไม่มีข้อไหนซ้ำกับเลขอื่น
    MIX คือ 10 ช่อง แต่ละช่องมีหลายแบบ: [จำนวนค่าที่เลือกได้ของแต่ละตัวแปร, ฟังก์ชันสร้างโจทย์]
    ผลคูณของจำนวนค่าในแต่ละแบบ ต้องไม่น้อยกว่า 99,999 หารด้วยจำนวนแบบในช่องนั้น และทุกค่าต้องเห็นได้ในโจทย์ */
 const SETS=99999;
 const WHO=['มะลิ','ก้อย','ต้น','ฝน','บอล','แพร','นัท','เมย์','โอม','ปอนด์','ฟ้า','กิ๊ฟ','เจ','ขวัญ','ตูน','บีม','พลอย','อาร์ม','มิ้นท์','ออม'];
-const BUY=['ขนมปัง','ไอติม','น้ำส้ม','ลูกชิ้น','ข้าวมันไก่','ชานม','ผลไม้','สมุด','ดินสอ','ตุ๊กตา'];
-const LAB=['อายุ','คะแนน','ราคา','ห้อง','ที่นั่ง','หน้า','ชั้น','สายรถ','คิว','ทีม'];
-const DUO=[['แดง','ฟ้า'],['เขียว','เหลือง'],['ซ้าย','ขวา'],['ใหญ่','เล็ก'],['แรก','สอง'],['ไม้','เหล็ก'],['แมว','หมา'],['บน','ล่าง'],['ดำ','ขาว'],['ส้ม','ม่วง']].map(p=>p.map(s=>'กล่อง'+s));
-const VAR=['คะแนน','เงิน','แต้ม','อายุ','ราคา','จำนวนของ','เลเวล','น้ำหนัก','จำนวนคน','เหรียญ'];
-const JUDGE=[['คะแนน','ผ่าน','ไม่ผ่าน'],['เงิน','ซื้อได้','เงินไม่พอ'],['แต้ม','ได้รางวัล','ยังไม่ได้'],['จำนวนคน','เปิดห้องใหญ่','ใช้ห้องเล็ก'],['น้ำหนัก','หนักไป','ยกไหว'],['จำนวนของ','ของพอขาย','ต้องสั่งเพิ่ม'],['ระยะทาง','นั่งรถ','เดินไป'],['เลเวล','เข้าได้','รอก่อน']];
-const V=[['อายุ',12,1],['ส่วนสูง',110,1],['เงิน',60,5],['คะแนน',40,1],['น้ำหนัก',30,1],['เลเวล',12,1]]; // ชื่อกล่อง ค่าเริ่ม เพิ่มทีละ
-const SAY=[['เข้าได้','เข้าไม่ได้'],['ผ่าน','ไม่ผ่าน'],['ใช้ได้','ใช้ไม่ได้'],['ตรงเกณฑ์','ไม่ตรงเกณฑ์']];
-const REL=[['>',n=>`มากกว่า ${n}`],['>=',n=>`ตั้งแต่ ${n} ขึ้นไป`],['<',n=>`น้อยกว่า ${n}`],['<=',n=>`ไม่เกิน ${n}`]];
-const judge=(s,r)=>{const[V,A,C]=JUDGE[s];return r<2?[V,A,C]:[V,C,A]}; // เงื่อนไข "น้อยกว่า" ต้องสลับคำ เช่น คะแนนน้อยกว่า 50 คือ ไม่ผ่าน
+const LAB=['อายุ','คะแนน','ราคา','ห้อง','ที่นั่ง','หน้า','ชั้น','สายรถ','คิว','ทีม','โต๊ะ','เบอร์','ด่าน','รอบ','แถว','ตู้','ตอน','บท','กลุ่ม','เลเวล'];
+const ITEM=['เงิน','แต้ม','เหรียญ','ดาว','ขนม','ไข่','ส้ม','แอปเปิล','กล้วย','แตงโม','ดินสอ','ปากกา','สมุด','หนังสือ','ลูกบอล','ลูกอม','การ์ด','สติกเกอร์','ตุ๊กตา','หัวใจ','เค้ก','คุกกี้','โดนัท','ไอติม','นม','แก้ว','จาน','ช้อน','ปลา','แมว','หมา','นก','เป็ด','ไก่','ดอกไม้','ใบไม้','เพชร','กุญแจ','ลูกโป่ง','หมวก'];
+const BUY=['ขนมปัง','ไอติม','เค้ก','คุกกี้','โดนัท','ไก่ทอด','แซนด์วิช','พิซซ่า','ช็อกโกแลต','ของเล่น','สติกเกอร์','ยางลบ','ขนมไทย','เยลลี่','แตงโม','ซูชิ','ปาท่องโก๋','วาฟเฟิล','พวงกุญแจ','ซาลาเปา'];
+const JUDGE=[['คะแนน','ผ่าน','ไม่ผ่าน'],['เงิน','ซื้อได้','เงินไม่พอ'],['แต้ม','ได้รางวัล','ยังไม่ได้'],['จำนวนคน','ห้องใหญ่','ห้องเล็ก'],['น้ำหนัก','หนักไป','ยกไหว'],['จำนวนของ','พอขาย','สั่งเพิ่ม'],['ระยะทาง','นั่งรถ','เดินไป'],['เลเวล','เข้าได้','รอก่อน']]; // ชื่อกล่อง คำเมื่อมาก คำเมื่อน้อย
+const BOX=['ตู้ยา','ตู้เย็น','ตู้หนังสือ','ตู้เสื้อ','ตู้รองเท้า','ตู้ขนม','ตู้ปลา','ตู้จดหมาย','ตู้เซฟ','ตู้ของเล่น'];
+const JOB=['ช่วยงาน','ทำงาน','บอกต่อ','พูดตาม','ประกาศ','ส่งข้อความ','เขียนป้าย','ร้องบอก','แจ้งข่าว','กระซิบ'];
+const REL=[['>','มากกว่า'],['<','น้อยกว่า'],['=','เท่ากับ']];
 const two=(a,...c)=>[...new Set([...c,...[1,2].map(k=>String(a).replace(/\d+/,n=>+n+k))].map(String))].filter(v=>v!==String(a)).slice(0,2); // ตัวเลือกหลอก 2 ตัว ถ้าบังเอิญซ้ำกันใช้เลขถัดไปแทน
-const seen=(code,ins)=>run(code,ins).out.join(', ');
-const line=(...l)=>l.join('\n');
-const val=(v,i)=>V[v][1]+i*V[v][2],other=(v,j)=>(v+j+1)%6;
-const yes=(x,r,n)=>[x>n,x>=n,x<n,x<=n][r],tf=b=>b?'จริง':'เท็จ';
-const either=(o,A,C)=>[o===A?C:A,'แสดงทั้งสองอย่าง'];
+const line=(...l)=>l.join('\n'),not=(L,i)=>L.filter((_,k)=>k!==i),pair=(v,j)=>[ITEM[v],ITEM[(v+j+1)%40]];
 const MIX=[
 {les:'io',t:[
- [[10,3,1200],(l,k,n)=>{n++;const v=LAB[l],code=line(`INPUT ${v}`,'OUTPUT '+[v,`"${v}"`,`"${v} ", ${v}`][k]),a=seen(code,[n]);return{t:'trace',in:[n],q:`มีคนพิมพ์เลข ${n}`,code,a,x:two(a,...(k<2?[n,v,`${v} ${n}`]:[`${v} ${n}`,`${v} ${v}`,n])),why:k===1?`"${v}" มี " " ครอบ จึงแสดงตามตัวหนังสือ ไม่ได้เปิดกล่อง`:`${k?`${v} ตัวหลัง`:v} ไม่มี " " จึงเปิดกล่องดู ข้างในคือ ${n}`}}],
- [[9,10,400],(o,v,n)=>{const s=`${['โต๊ะ','ล็อกเกอร์','ห้อง','คิว','ที่นั่ง','บ้าน','ตู้','รถคัน','เตียง'][o]} ${n+1} ของ `,V=['ชื่อ','เจ้าของ','หัวหน้า','ผู้เล่น','เพื่อน','ผู้ชนะ','แขก','ลูกค้า','เด็ก','ครู'][v];return{t:'pick',q:`แสดงคำว่า "${s.trim()}" ตามด้วยของในกล่อง ${V}`,a:`OUTPUT "${s}", ${V}`,x:[`OUTPUT "${s}", "${V}"`,`INPUT "${s}", ${V}`],why:`ข้อความอยู่ใน " " ส่วนกล่อง ${V} เขียนชื่อเฉย ๆ แล้วคั่นด้วย ,`}}],
- [[10,2,59,60],(d,k,j,p)=>{const D=DUO[d],n=p+1,m=(p+1+j)%60+1,code=line(`INPUT ${D[0]}`,`INPUT ${D[1]}`,`OUTPUT ${D[k]}`),a=k?m:n;return{t:'trace',in:[n,m],q:`มีคนพิมพ์เลข 2 ครั้ง ครั้งแรก ${n} ครั้งที่สอง ${m}`,code,a:String(a),x:[String(k?n:m),D[k]],why:`ครั้งแรก ${n} ลง${D[0]} ครั้งที่สอง ${m} ลง${D[1]} แล้วเปิด${D[k]}ดู`}}]]},
+ [[20,2,1250],(l,k,n)=>{n++;const v=LAB[l];return{t:'trace',in:[n],q:`มีคนพิมพ์เลข ${n}`,code:line(`INPUT ${v}`,k?`OUTPUT "${v} ", ${v}`:`OUTPUT ${v}`),a:k?`${v} ${n}`:String(n),x:k?[String(n),v]:[v,`${v} ${n}`],why:k?`แสดงคำว่า ${v} แล้วตามด้วยเลขที่พิมพ์ คือ ${n}`:`เลข ${n} อยู่ในกล่อง ${v} จึงแสดง ${n}`}}],
+ [[20,20,125],(w,l,n)=>{const s=`${WHO[w]} ${LAB[l]} ${n+1}`;return{t:'pick',q:`อยากให้หน้าจอขึ้นคำว่า "${s}"`,a:`OUTPUT "${s}"`,x:[`INPUT "${s}"`,`FOR "${s}"`],why:'อยากให้ขึ้นบนหน้าจอ ใช้ "แสดงผล"'}}]]},
 {les:'var',t:[
- [[10,2,59,39],(v,k,p,q)=>{const V=VAR[v];p+=2;q+=2;const s=k?p+q:p,o=k?'-':'+',a=k?p:p+q;return{t:'trace',code:line(`${V} = ${s}`,`${V} = ${V} ${o} ${q}`,`OUTPUT ${V}`),a:String(a),x:two(a,s,`${V} ${o} ${q}`,q),why:`เปิดกล่องเจอ ${s} ${k?'ลบ':'บวก'} ${q} ได้ ${a} แล้วใส่กลับกล่องเดิม`}}],
- [[10,2,40,50],(d,k,j,p)=>{const[A,C]=DUO[d],n=p+1,m=n+j+1;return{t:'trace',code:line(`${A} = ${n}`,`${C} = ${A}`,`${A} = ${m}`,`OUTPUT ${k?C:A}`),a:String(k?n:m),x:two(k?n:m,k?m:n,n+m),why:k?`${C}คัดลอก ${n} ไปแล้วตั้งแต่บรรทัดที่สอง เปลี่ยน${A}ทีหลังจึงไม่เกี่ยวกัน`:`พอใส่ ${m} ลง${A} ค่า ${n} เดิมก็หายไป`}}],
- [[20,8,200],(p,k,d)=>{p+=2;k+=2;d++;const m=p*k+d;return{t:'trace',h:'เหลือเงินเท่าไร',code:line(`เงิน = ${m}`,`ราคา = ${p}`,`จำนวน = ${k}`,'เหลือ = เงิน - ราคา * จำนวน','OUTPUT เหลือ'),a:String(d),x:two(d,m-p,p*k,m+p*k),why:`ซื้อ ${k} ชิ้น ชิ้นละ ${p} เป็น ${p*k} เอาไปลบจาก ${m} เหลือ ${d} การคูณทำก่อนการลบเสมอ`}}],
- [[10,9,2,150],(v,j,k,n)=>{const V=VAR[v],W=VAR[(v+j+1)%10],o=k?'-':'+';n++;return{t:'pick',q:`เอาเลขในกล่อง ${V} มา${k?'ลบ':'บวก'} ${n} แล้วใส่ลงกล่อง ${W}`,a:`${W} = ${V} ${o} ${n}`,x:[`${V} = ${W} ${o} ${n}`,`${V} ${o} ${n} = ${W}`],why:`= คือเอาของทางขวาใส่กล่องทางซ้าย กล่อง ${W} จึงต้องอยู่ซ้ายมือ`}}]]},
+ [[40,50,10,2],(v,p,d,k)=>{const V=ITEM[v];p++;d++;const s=k?p+d:p,a=k?p:p+d;return{t:'trace',code:line(`${V} = ${s}`,`${V} = ${V} ${k?'-':'+'} ${d}`,`OUTPUT ${V}`),a:String(a),x:two(a,s,a+1),why:`มี ${s} ${k?'เอาออก':'เพิ่มอีก'} ${d} ${k?'เหลือ':'เป็น'} ${a}`}}],
+ [[40,39,30],(v,j,n)=>{const[A,B]=pair(v,j);n++;return{t:'trace',code:line(`${A} = ${n}`,`${B} = ${A}`,`OUTPUT ${B}`),a:String(n),x:two(n,A,n+1),why:`${B} เอาเลขมาจาก ${A} จึงเป็น ${n} เหมือนกัน`}}],
+ [[40,999],(v,n)=>{const V=ITEM[v];n++;return{t:'pick',q:`ใส่เลข ${n} ลงกล่อง ${V}`,a:`${V} = ${n}`,x:[`${n} = ${V}`,`OUTPUT ${V}`],why:'ชื่อกล่องอยู่ทางซ้าย เลขที่จะใส่อยู่ทางขวา'}}]]},
 {les:'if',t:[
- [[8,4,13,90],(s,r,d,n)=>{const[V,A,C]=judge(s,r);n+=10;const m=n+d-6,code=line(`${V} = ${m}`,`IF ${V} ${REL[r][0]} ${n} THEN`,`  OUTPUT "${A}"`,'ELSE',`  OUTPUT "${C}"`,'ENDIF'),a=seen(code);return{t:'trace',code,a,x:[a===A?C:A,'แสดงทั้งสองอย่าง'],why:`${m} ${REL[r][1](n)} ใช่ไหม? ${a===A?'ใช่ จึงทำส่วนบน':'ไม่ใช่ จึงทำส่วน "ถ้าไม่ใช่"'}`}}],
- [[10,4,850],(v,r,n)=>{n++;const V=VAR[v];return{t:'mean',code:`IF ${V} ${REL[r][0]} ${n} THEN`,a:`ถ้า${V}${REL[r][1](n)}`,x:[r^1,r^2].map(i=>`ถ้า${V}${REL[i][1](n)}`),why:`${REL[r][0]} แปลว่า ${REL[r][1](n)} ${r%2?`มี = ต่อท้าย จึงนับ ${n} ด้วย`:`ไม่มี = ต่อท้าย จึงไม่นับ ${n}`}`}}],
- [[8,4,1100],(s,r,n)=>{n++;const[V,A]=judge(s,r),o=REL[r][0];return{t:'fill',q:`ถ้า${V}${REL[r][1](n)} ให้แสดงว่า ${A}`,code:line(`IF ${V} ____ ${n} THEN`,`  OUTPUT "${A}"`,'ENDIF'),a:o,x:[REL[r^1][0],REL[r^2][0]],why:`${o} แปลว่า ${REL[r][1](n)} พอดี`}}]]},
+ [[8,2,60,40],(s,r,n,d)=>{const[V,A,B]=JUDGE[s],[Y,N]=r?[B,A]:[A,B];n+=30;const m=n+(d<20?-5-d:d-15),ok=r?m<n:m>n;return{t:'trace',code:line(`${V} = ${m}`,`IF ${V} ${REL[r][0]} ${n} THEN OUTPUT "${Y}"`,`ELSE OUTPUT "${N}"`,'ENDIF'),a:ok?Y:N,x:[ok?N:Y,'แสดงทั้งสองอย่าง'],why:`${m} ${REL[r][1]} ${n} ใช่ไหม? ${ok?'ใช่':'ไม่ใช่'} จึงแสดง ${ok?Y:N}`}}],
+ [[40,3,300],(v,r,n)=>{const V=ITEM[v],f=r=>`ถ้า${V}${r[1]} ${n+1}`;return{t:'mean',code:`IF ${V} ${REL[r][0]} ${n+1}`,a:f(REL[r]),x:not(REL,r).map(f),why:`${REL[r][0]} แปลว่า ${REL[r][1]}`}}],
+ [[40,3,300],(v,r,n)=>{const V=ITEM[v];return{t:'fill',q:`ถ้า${V}${REL[r][1]} ${n+1}`,code:`IF ${V} ____ ${n+1}`,a:REL[r][0],x:not(REL,r).map(r=>r[0]),why:`${REL[r][0]} แปลว่า ${REL[r][1]}`}}]]},
 {les:'order',t:[
- [[8,4,3,600],(s,r,k,n)=>{n++;const[V,A,C]=judge(s,r),P=[`INPUT ${V}`,`IF ${V} ${REL[r][0]} ${n} THEN`,`  OUTPUT "${A}"`,'ELSE',`  OUTPUT "${C}"`,'ENDIF'],i=[0,3,5][k],a=P[i];P[i]='____';return{t:'fill',h:'บรรทัดไหนหายไป',in:[n],q:`รับค่า${V}มาก่อน ถ้า${REL[r][1](n)} ให้แสดงว่า ${A} ถ้าไม่ใช่ ให้แสดงว่า ${C}`,code:line(...P),a,x:[[`OUTPUT ${V}`,`${V} = 0`],['ENDIF','THEN'],['ELSE','NEXT']][k],why:[`ต้องใช้ "รับค่า" เอา${V}มาก่อน จึงจะเอาไปถามได้`,'"ถ้าไม่ใช่" คั่นระหว่างทางที่จริง กับทางที่ไม่จริง','เปิดด้วย "ถ้า" ต้องปิดท้ายด้วย "จบถ้า" เสมอ'][k]}}],
- [[10,20,300],(b,k,f)=>{k+=2;f+=10;const P=['INPUT ราคา',`ยอดรวม = ราคา * ${k}`,`ยอดรวม = ยอดรวม + ${f}`,'OUTPUT ยอดรวม'],by=(...o)=>line(...o.map(i=>P[i]));return{t:'pick',h:'เรียงลำดับแบบไหนถูก',in:[20],q:`รับราคา${BUY[b]} คิดเงิน ${k} ชิ้น บวกค่าส่ง ${f} บาท แล้วแสดงยอดรวม`,a:by(0,1,2,3),x:[by(1,0,2,3),by(0,1,3,2)],why:`รับราคามาก่อน คูณ ${k} ให้ได้ค่าของ แล้วค่อยบวกค่าส่ง ${f} แสดงคำตอบเป็นขั้นสุดท้าย`}}]]},
+ [[40,3,2,210],(v,k,r,n)=>{const V=ITEM[v],W=['เยอะ','น้อย'][r],a=['IF','OUTPUT','ENDIF'][k];n++;return{t:'fill',q:`ถ้า${V}${REL[r][1]} ${n} ให้แสดงคำว่า ${W}`,code:line(`IF ${V} ${REL[r][0]} ${n}`,`  OUTPUT "${W}"`,'ENDIF').replace(a,'____'),a,x:[['INPUT','OUTPUT'],['INPUT','FOR'],['INPUT','NEXT']][k],why:['จะถามเงื่อนไข ให้ขึ้นต้นด้วย "ถ้า"','อยากให้ขึ้นบนหน้าจอ ใช้ "แสดงผล"','เปิดด้วย "ถ้า" ต้องปิดด้วย "จบถ้า"'][k]}}],
+ [[40,2,625],(v,k,n)=>{const V=ITEM[v],P=[`INPUT ${V}`,`${V} = ${V} + ${n+1}`,`OUTPUT ${V}`],i=k*2,a=P[i];P[i]='____';return{t:'fill',h:'บรรทัดไหนหายไป',q:`รับเลขมา บวก ${n+1} แล้วแสดงบนหน้าจอ`,code:line(...P),a,x:[P[2-i],'ENDIF'],why:k?'บวกเสร็จแล้ว ต้อง "แสดงผล" ให้คนเห็น':'ต้อง "รับค่า" มาก่อน จึงจะมีเลขให้บวก'}}]]},
 {les:'logic',t:[
- [[6,5,2,4,4,60,60],(v,j,k,r,s,n,m)=>{const u=other(v,j);n=val(v,n);m=val(u,m);const A=`${V[v][0]} ${REL[r][0]} ${n}`,B=`${V[u][0]} ${REL[s][0]} ${m}`,X=`${V[v][0]} ${REL[r^2][0]} ${n}`,a=V[v][0]+REL[r][1](n),b=V[u][0]+REL[s][1](m),[C,D]=k?['OR','AND']:['AND','OR'];
-  return{t:'pick',q:`ถ้า${a} ${k?'หรือ':'และ'} ${b}`,a:`IF ${A} ${C} ${B} THEN`,x:[`IF ${A} ${D} ${B} THEN`,`IF ${X} ${C} ${B} THEN`],why:`ตรงกลางเป็นคำว่า "${k?'หรือ':'และ'}" เหมือนโจทย์ และเครื่องหมายถูกทั้งสองข้อ`}}],
- [[6,5,2,4,4,20,16,20,16,4],(v,j,k,r,s,n,d,m,e,w)=>{const u=other(v,j);n=val(v,n);m=val(u,m);const x=n+(d-8)*V[v][2],y=m+(e-8)*V[u][2],[A,C]=SAY[w],code=line(`${V[v][0]} = ${x}`,`${V[u][0]} = ${y}`,`IF ${V[v][0]} ${REL[r][0]} ${n} ${k?'OR':'AND'} ${V[u][0]} ${REL[s][0]} ${m} THEN`,`  OUTPUT "${A}"`,'ELSE',`  OUTPUT "${C}"`,'ENDIF'),a=seen(code),p=yes(x,r,n),q=yes(y,s,m);
-  return{t:'trace',code,a,x:either(a,A,C),why:`ข้อแรก${tf(p)} ข้อหลัง${tf(q)} ${k?`"หรือ" ${p||q?'จริงข้อเดียวก็พอ จึงทำส่วนบน':'ต้องจริงอย่างน้อยหนึ่งข้อ จึงไปทำส่วน "ถ้าไม่ใช่"'}`:`"และ" ต้องจริงทั้งสองข้อ จึง${p&&q?'ทำส่วนบน':'ไปทำส่วน "ถ้าไม่ใช่"'}`}`}}],
- [[6,4,50,15,4],(v,r,n,d,w)=>{const[N]=V[v],[A,C]=SAY[w];n=val(v,n);const m=n+(d-7)*V[v][2],code=line(`${N} = ${m}`,`IF NOT (${N} ${REL[r][0]} ${n}) THEN`,`  OUTPUT "${A}"`,'ELSE',`  OUTPUT "${C}"`,'ENDIF'),a=seen(code),p=yes(m,r,n);
-  return{t:'trace',code,a,x:either(a,A,C),why:`${m} ${REL[r][1](n)} เป็น${tf(p)} พอใส่ "ไม่" ก็กลับเป็น${tf(!p)} ${p?'จึงไปทำส่วน "ถ้าไม่ใช่"':'จึงทำส่วนบน'}`}}],
- [[6,5,2,4,4,60,60],(v,j,k,r,s,n,m)=>{const u=other(v,j);n=val(v,n);m=val(u,m);return{t:'fill',q:k?'จริงแค่ข้อเดียวก็เข้าได้':'ต้องจริงทั้งสองข้อ จึงจะเข้าได้',code:line(`IF ${V[v][0]} ${REL[r][0]} ${n} ____ ${V[u][0]} ${REL[s][0]} ${m} THEN`,'  OUTPUT "เข้าได้"','ENDIF'),a:k?'OR':'AND',x:[k?'AND':'OR','NOT'],why:k?'ขอแค่ข้อเดียวจริงก็พอ จึงใช้ "หรือ"':'ต้องจริงทั้งสองข้อ จึงใช้ "และ"'}}],
- [[8,7,20,60],(s,k,w,lo)=>{const[V,A,C]=JUDGE[s];lo+=3;const hi=lo+w+3,m=[lo-2,lo-1,lo,lo+1,hi,hi+1,hi+3][k],code=line(`${V} = ${m}`,`IF ${V} >= ${lo} AND ${V} <= ${hi} THEN`,`  OUTPUT "${A}"`,'ELSE',`  OUTPUT "${C}"`,'ENDIF'),a=seen(code);return{t:'trace',code,a,x:either(a,A,C),why:a===A?`${m} อยู่ระหว่าง ${lo} ถึง ${hi} จึงจริงทั้งสองข้อ`:`"และ" ต้องจริงทั้งสองข้อ แต่ ${m} ${m<lo?`น้อยกว่า ${lo}`:`มากกว่า ${hi}`}`}}]]},
+ [[40,39,2,9,9],(v,j,k,n,m)=>{const[A,B]=pair(v,j);return{t:'fill',q:k?'จริงแค่ข้อเดียวก็พอ':'ต้องจริงทั้งสองข้อ',code:`IF ${A} > ${n+1} ____ ${B} > ${m+1}`,a:k?'OR':'AND',x:[k?'AND':'OR','NOT'],why:k?'จริงแค่ข้อเดียวก็พอ ใช้ "หรือ"':'ต้องจริงทั้งสองข้อ ใช้ "และ"'}}],
+ [[40,39,2,9,9],(v,j,k,n,m)=>{const[A,B]=pair(v,j),L=['ต้องจริงทั้งสองข้อ','จริงแค่ข้อเดียวก็พอ'];return{t:'mean',code:`IF ${A} > ${n+1} ${k?'OR':'AND'} ${B} > ${m+1}`,a:L[k],x:[L[1-k],'ต้องไม่จริงทั้งสองข้อ'],why:k?'"หรือ" จริงข้อเดียวก็พอ':'"และ" ต้องจริงทั้งสองข้อ'}}],
+ [[40,39,2,9,9],(v,j,k,n,m)=>{const[A,B]=pair(v,j),f=(o,c)=>`IF ${A} ${o} ${n+1} ${c} ${B} ${o} ${m+1}`,[C,D]=k?['OR','AND']:['AND','OR'];return{t:'pick',q:`ถ้า${A}มากกว่า ${n+1} ${k?'หรือ':'และ'} ${B}มากกว่า ${m+1}`,a:f('>',C),x:[f('>',D),f('<',C)],why:`> แปลว่า มากกว่า และตรงกลางใช้คำว่า "${k?'หรือ':'และ'}"`}}]]},
 {les:'for',t:[
- [[20,3,11,41],(w,v,l,s)=>{l+=2;const V=['รอบ','ครั้ง','ตา'][v],e=s+l-1,W='สู้ ๆ '+WHO[w];return{t:'trace',h:'ข้อความแสดงกี่ครั้ง',code:line(`FOR ${V} = ${s} TO ${e}`,`  OUTPUT "${W}"`,`NEXT ${V}`),a:`${l} ครั้ง`,x:two(`${l} ครั้ง`,`${l-1} ครั้ง`,`${e} ครั้ง`,`${l+1} ครั้ง`),why:`นับจาก ${s} ถึง ${e} ต้องนับทั้งตัวแรกและตัวสุดท้าย จึงได้ ${l} รอบ`}}],
- [[5,3,9,201],(v,l,s,t)=>{const V=['ยอดรวม','ผลรวม','แต้ม','เหรียญ','คำตอบ'][v];s++;l+=3;const L=Array.from({length:l},(_,i)=>s+i),e=s+l-1,a=t+L.reduce((x,y)=>x+y);return{t:'trace',code:line(`${V} = ${t}`,`FOR เลข = ${s} TO ${e}`,`  ${V} = ${V} + เลข`,'NEXT เลข',`OUTPUT ${V}`),a:String(a),x:two(a,t+e,a-e,t+l),why:`เริ่มจาก ${t} แล้วหยอดเพิ่ม ${L.join(' + ')} รวมเป็น ${a}`}}],
- [[9,29,101],(n,d,m)=>{n+=2;d+=2;const a=m+n*d;return{t:'trace',h:'สุดท้ายมีเงินเท่าไร',code:line(`เงิน = ${m}`,`FOR วัน = 1 TO ${n}`,`  เงิน = เงิน + ${d}`,'NEXT วัน','OUTPUT เงิน'),a:String(a),x:two(a,m+d,a-d,m+n),why:`เพิ่มวันละ ${d} เป็นเวลา ${n} วัน คือ ${n*d} รวมกับ ${m} ได้ ${a}`}}],
- [[5,51,100],(v,l,s)=>{const V=['รอบ','ครั้ง','เลข','วัน','ตา'][v];s++;const e=s+l+2;return{t:'pick',q:`ทำซ้ำ โดยให้กล่อง ${V} นับจาก ${s} ไปถึง ${e}`,a:`FOR ${V} = ${s} TO ${e}`,x:[`FOR ${V} = ${e} TO ${s}`,`IF ${V} = ${s} TO ${e}`],why:'"ทำซ้ำ" ตามด้วยกล่องนับ เลขเริ่ม แล้วก็เลขสุดท้าย'}}]]},
+ [[20,40,9,5],(w,v,l,k)=>{l+=2;return{t:'trace',h:'ข้อความแสดงกี่ครั้ง',code:line(`FOR รอบ = 1 TO ${l}`,`  OUTPUT "${WHO[w]}${['ชอบ','อยากได้','วาด','เห็น','ซื้อ'][k]}${ITEM[v]}"`,'NEXT รอบ'),a:`${l} ครั้ง`,x:['1 ครั้ง',`${l+1} ครั้ง`],why:`นับ 1 ถึง ${l} ได้ ${l} รอบ จึงแสดง ${l} ครั้ง`}}],
+ [[5,100,70],(v,s,l)=>{const V=['รอบ','ครั้ง','เลข','วัน','ตา'][v],e=++s+l+2;return{t:'pick',q:`ทำซ้ำ ให้ ${V} นับจาก ${s} ถึง ${e}`,a:`FOR ${V} = ${s} TO ${e}`,x:[`FOR ${V} = ${e} TO ${s}`,`IF ${V} = ${s} TO ${e}`],why:`"ทำซ้ำ" แล้วบอกเลขเริ่ม ${s} ก่อน ตามด้วยเลขจบ ${e}`}}],
+ [[2,5,60,60],(k,v,s,l)=>{const V=['รอบ','ครั้ง','เลข','วัน','ตา'][v],e=++s+l+2,a=k?'TO':'FOR';return{t:'fill',q:`นับ ${V} จาก ${s} ถึง ${e}`,code:`FOR ${V} = ${s} TO ${e}`.replace(a,'____'),a,x:k?['OR','AND']:['OUTPUT','INPUT'],why:k?'บอกว่านับไปจนถึงเลขไหน ใช้ "ถึง"':'จะทำหลายรอบ ให้ขึ้นต้นด้วย "ทำซ้ำ"'}}]]},
 {les:'while',t:[
- [[10,2,3,11,61],(v,r,c,d,q)=>{const V=VAR[v];c+=2;d+=2;const p=q+d*c-r,L=Array.from({length:c+1},(_,i)=>p-d*i),a=L.slice(0,c).join(', ');return{t:'trace',code:line(`${V} = ${p}`,`WHILE ${V} > ${q} DO`,`  OUTPUT ${V}`,`  ${V} = ${V} - ${d}`,'ENDWHILE'),a,x:[L.join(', '),L.slice(0,c-1).join(', ')],why:`พอเหลือ ${L[c]} ก็ไม่มากกว่า ${q} แล้ว จึงหยุดก่อนได้แสดง`}}],
- [[3,25,25,20],(k,x,y,z)=>{z++;const o=[z+x+1,z+y+1];o.splice(k,0,z);return{t:'trace',in:o,q:`มีคนพิมพ์เลขทีละตัว เรียงตามนี้ ${o.join(', ')}`,code:line('จำนวนครั้ง = 0','REPEAT','  INPUT เลข','  จำนวนครั้ง = จำนวนครั้ง + 1',`UNTIL เลข = ${z}`,'OUTPUT จำนวนครั้ง'),a:String(k+1),x:two(k+1,3,1,2),why:`หยุดทันทีที่ได้ ${z} ซึ่งเป็นตัวที่ ${k+1}`}}],
- [[10,2,20,84],(v,k,d,n)=>{const V=VAR[v];d++;n+=5;return{t:'fill',q:k?`เพิ่ม${V}ทีละ ${d} ตราบใดที่ยังน้อยกว่า ${n}`:`ลด${V}ทีละ ${d} ตราบใดที่ยังมากกว่า ${n}`,code:line(`WHILE ${V} ____ ${n} DO`,`  ${V} = ${V} ${k?'+':'-'} ${d}`,'ENDWHILE'),a:k?'<':'>',x:[k?'>':'<','='],why:k?'< แปลว่าน้อยกว่า ถ้ายังน้อยกว่าก็เพิ่มต่อ':'> แปลว่ามากกว่า ถ้ายังมากกว่าก็ลดต่อ'}}]]},
+ [[40,2,625],(v,r,n)=>{const V=ITEM[v];n++;return{t:'mean',code:`WHILE ${V} ${REL[r][0]} ${n}`,a:`ทำซ้ำ ขณะที่${V}${REL[r][1]} ${n}`,x:['ทำแค่ครั้งเดียว',`ทำซ้ำ ${n===1?2:n} รอบ`],why:`"ตราบใดที่" คือทำซ้ำไปเรื่อย ๆ ถ้า${V}ยัง${REL[r][1]} ${n}`}}],
+ [[40,1250],(v,n)=>{const V=ITEM[v];n++;return{t:'mean',h:'จะหยุดเมื่อไร',code:line('REPEAT',`  INPUT ${V}`,`UNTIL ${V} = ${n}`),a:`เมื่อ${V}เท่ากับ ${n}`,x:[`เมื่อครบ ${n} รอบ`,`เมื่อ${V}มากกว่า ${n}`],why:`"จนกว่า" บอกว่าจะหยุดเมื่อไร คือเมื่อ${V}เท่ากับ ${n}`}}]]},
 {les:'mix',t:[
- [[9,8,490],(v,m,p)=>{const V=['ดินสอ','ขนม','ไข่','เหรียญ','การ์ด','หนังสือ','นักเรียน','ลูกบอล','ดาว'][v];m+=2;p+=10;const code=line(`${V} = ${p}`,`IF ${V} MOD ${m} = 0 THEN`,'  OUTPUT "แบ่งพอดี"','ELSE','  OUTPUT "มีเศษ"','ENDIF'),a=seen(code),r=p%m;return{t:'trace',code,a,x:[r?'แบ่งพอดี':'มีเศษ','แสดงทั้งสองอย่าง'],why:`${p} หารด้วย ${m} ได้ ${(p-r)/m} ${r?`เหลือเศษ ${r}`:'ไม่เหลือเศษเลย'}`}}],
- [[3,2,79,80],(d,k,j,p)=>{const[A,C]=[['เลขแรก','เลขสอง'],['ทีมแดง','ทีมฟ้า'],['ของเรา','ของเพื่อน']][d],M=k?'น้อยสุด':'มากสุด',n=p+1,m=(p+1+j)%80+1,code=line(`${A} = ${n}`,`${C} = ${m}`,`${M} = ${A}`,`IF ${C} ${k?'<':'>'} ${M} THEN`,`  ${M} = ${C}`,'ENDIF',`OUTPUT ${M}`),a=seen(code);return{t:'trace',code,a,x:two(a,n,m,n+m),why:`โค้ดนี้หาตัวที่${k?'น้อย':'มาก'}ที่สุดระหว่าง ${n} กับ ${m}`}}],
- [[4,5,4,8,60],(v,c,m,l,s)=>{const V=['รอบ','ครั้ง','เลข','วัน'][v],C=['นับได้','ทั้งหมด','เจอแล้ว','แต้ม','จำนวน'][c];m+=2;l+=4;s++;const e=s+l-1,code=line(`${C} = 0`,`FOR ${V} = ${s} TO ${e}`,`  IF ${V} MOD ${m} = 0 THEN`,`    ${C} = ${C} + 1`,'  ENDIF',`NEXT ${V}`,`OUTPUT ${C}`),a=seen(code),L=Array.from({length:l},(_,i)=>s+i).filter(x=>x%m===0);return{t:'trace',code,a,x:two(a,l,+a+1),why:L.length?`นับเฉพาะเลขที่หารด้วย ${m} ลงตัว คือ ${L.join(', ')} มี ${a} ตัว`:`ไม่มีเลขไหนหารด้วย ${m} ลงตัวเลย`}}]]},
+ [[20,20,9,10],(w,b,c,p)=>{c+=2;p++;return{t:'trace',q:`${WHO[w]}ซื้อ${BUY[b]} ${c} ชิ้น ชิ้นละ ${p} บาท`,code:line(`รวม = ${c} * ${p}`,'OUTPUT รวม'),a:String(c*p),x:two(c*p,c+p,c*p+c),why:`* คือคูณ ${c} คูณ ${p} ได้ ${c*p}`}}],
+ [[40,39,10,10],(v,j,x,y)=>{const[A,B]=pair(v,j),a=++x+ ++y;return{t:'trace',code:line(`${A} = ${x}`,`${B} = ${y}`,`OUTPUT ${A} + ${B}`),a:String(a),x:two(a,x,a+1),why:`${x} บวก ${y} ได้ ${a}`}}],
+ [[20,2,30,30],(w,k,m,s)=>{m+=40;s++;return{t:'fill',q:`${WHO[w]}มีเงิน ${m} บาท ${k?'ได้มาอีก':'ใช้ไป'} ${s} บาท`,code:line(`เงิน = ${m} ____ ${s}`,'OUTPUT เงิน'),a:k?'+':'-',x:[k?'-':'+','*'],why:k?'ได้เงินมาเพิ่ม จึงใช้ + คือบวก':'ใช้เงินไป เงินลดลง จึงใช้ - คือลบ'}}]]},
 {les:'arr',t:[
- [[6,3,20,20,20],(t,j,x,y,z)=>{const T=['ตู้','กล่อง','ชั้นวาง','ล็อกเกอร์','คะแนน','ราคา'][t],v=[x*3+4,y*3+5,z*3+6];return{t:'trace',code:line(...v.map((n,i)=>`${T}[${i+1}] = ${n}`),`OUTPUT ${T}[${j+1}]`),a:String(v[j]),x:two(v[j],j+1,v[(j+1)%3]),why:`${T}[${j+1}] คือเปิดช่องที่ ${j+1} ข้างในมี ${v[j]}`}}],
- [[5,20,20,20],(t,x,y,z)=>{const T=['ตู้','กล่อง','คะแนน','ราคา','เหรียญ'][t],v=[x+2,y+2,z+2],a=v[0]+v[1]+v[2];return{t:'trace',code:line(...v.map((n,i)=>`${T}[${i+1}] = ${n}`),'ยอดรวม = 0','FOR ช่อง = 1 TO 3',`  ยอดรวม = ยอดรวม + ${T}[ช่อง]`,'NEXT ช่อง','OUTPUT ยอดรวม'),a:String(a),x:two(a,6,v[2],v[0]+v[1]),why:`บวกของในทุกช่อง ${v.join(' + ')} ได้ ${a}`}}],
- [[10,40,100],(t,k,v)=>{const T=['ตู้ยา','ตู้เย็น','ตู้หนังสือ','ตู้เสื้อ','ตู้รองเท้า','ตู้ขนม','ตู้ปลา','ตู้จดหมาย','ตู้เซฟ','ตู้ของเล่น'][t];k++;v+=41;return{t:'pick',q:`ใส่เลข ${v} ลงช่องที่ ${k} ของ${T}`,a:`${T}[${k}] = ${v}`,x:[`${T}[${v}] = ${k}`,`${v} = ${T}[${k}]`],why:`เลขใน [ ] คือเลขช่อง ส่วนของที่ใส่อยู่ทางขวาของ =`}}]]},
+ [[10,2,50,50],(t,j,x,y)=>{const T=BOX[t],v=[x*2+11,y*2+12];return{t:'trace',code:line(`${T}[1] = ${v[0]}`,`${T}[2] = ${v[1]}`,`OUTPUT ${T}[${j+1}]`),a:String(v[j]),x:[String(v[1-j]),String(j+1)],why:`เปิดช่องที่ ${j+1} ของ${T} ข้างในมี ${v[j]}`}}],
+ [[10,8,630],(t,k,v)=>{const T=BOX[t];k++;v+=11;return{t:'pick',q:`ใส่เลข ${v} ลงช่องที่ ${k} ของ${T}`,a:`${T}[${k}] = ${v}`,x:[`${T}[${v}] = ${k}`,`${v} = ${T}[${k}]`],why:'เลขใน [ ] คือเลขช่อง เลขที่จะใส่อยู่ทางขวา'}}]]},
 {les:'func',t:[
- [[6,2,8,20,20],(f,o,c,p,q)=>{const F=['คิดเลข','แปลงร่าง','มายากล','แปลงค่า','เพิ่มพลัง','เล่นกล'][f];c+=2;p+=2;q++;const r=o?p+c:p*c,a=r+q;return{t:'trace',code:line(`FUNCTION ${F}(เลข)`,`  RETURN เลข ${o?'+':'*'} ${c}`,'ENDFUNCTION','',`คำตอบ = ${F}(${p})`,`OUTPUT คำตอบ + ${q}`),a:String(a),x:two(a,r,p+q,a+1),why:`${F}(${p}) ส่ง ${r} กลับมาใส่กล่อง คำตอบ แล้ว ${r} + ${q} ได้ ${a}`}}],
- [[9,10,19,20],(f,w,j,p)=>{const F=['ทักทาย','พูดกับ','ตะโกน','เรียกชื่อ','ต้อนรับ','เชิญแขก','เชียร์','ส่งข้อความ','ประกาศ'][f],W=['หวัดดี','ขอบคุณ','เชิญ','สู้ ๆ','ยินดีด้วย','ถึงคิว','ฝันดี','คิดถึง','มาแล้ว','ลาก่อน'][w],A=WHO[p],C=WHO[(p+j+1)%20];return{t:'trace',code:line(`PROCEDURE ${F}(ชื่อ)`,`  OUTPUT "${W} ", ชื่อ`,'ENDPROCEDURE','',`CALL ${F}("${A}")`,`CALL ${F}("${C}")`),a:`${W} ${A}, ${W} ${C}`,x:[`${W} ชื่อ`,`${W} ${C}`],why:`สั่งสองครั้งก็ทำสองครั้ง ครั้งแรกส่ง ${A} ครั้งที่สองส่ง ${C}`}}],
- [[8,60,80],(f,p,q)=>{const F=['หาพื้นที่','หาตัวมาก','บวกเลข','ผสมเลข','เทียบเลข','หาค่ากลาง','หาระยะ','แบ่งเท่ากัน'][f];p++;q+=61;return{t:'pick',q:`ให้ฟังก์ชัน ${F} คิดจากเลข ${p} กับ ${q} แล้วเก็บผลไว้ในกล่อง คำตอบ`,a:`คำตอบ = ${F}(${p}, ${q})`,x:[`${F}(${p}, ${q}) = คำตอบ`,`CALL ${F}(${p}, ${q})`],why:'กล่อง คำตอบ ต้องอยู่ทางซ้ายของ = ถ้าแค่เรียกใช้เฉย ๆ ผลที่ได้จะไม่ถูกเก็บ'}}]]}
+ [[10,7,40,20],(f,k,v,w)=>{const s=['ขอ','ซื้อ','ส่ง','เก็บ','หยิบ','แบ่ง','วาด'][k]+ITEM[v]+'ให้',N=WHO[w];return{t:'trace',code:line(`PROCEDURE ${JOB[f]}(ชื่อ)`,`  OUTPUT "${s} ", ชื่อ`,'ENDPROCEDURE',`CALL ${JOB[f]}("${N}")`),a:`${s} ${N}`,x:[`${s} ชื่อ`,N],why:`ส่งคำว่า ${N} เข้าไปแทน ชื่อ`}}],
+ [[10,50,100],(f,p,q)=>{const F=JOB[f];p++;q++;return{t:'pick',q:`เรียกใช้ชุดคำสั่ง ${F} แล้วส่งเลข ${p} กับ ${q}`,a:`CALL ${F}(${p}, ${q})`,x:[`INPUT ${F}(${p}, ${q})`,`IF ${F}(${p}, ${q})`],why:'จะสั่งชุดคำสั่งให้ทำงาน ใช้ "เรียกใช้"'}}]]}
 ];
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 function mixOne(no,j){ // ข้อที่ j ของเลขชุด no: เลขชุดต่างกันจะได้แบบหรือค่าต่างกันเสมอ
@@ -586,7 +577,7 @@ function play(){
  <div class="bar" role="progressbar" aria-label="ความคืบหน้า" aria-valuenow="${left}" aria-valuemax="${G.total}">${G.combo>1?`<b>คอมโบ x${G.combo}</b>`:''}<i style="width:${left/G.total*100}%"></i></div>
  <button class="icon" id="mute" aria-pressed="${save.mute}" aria-label="ปิดเสียง">${save.mute?ico.off:ico.on}</button></div>
  <main class="play ${q.t} ${G.res} ${G.res?'done':''}"><div class="hd"><h1>${esc(q.h||HEAD[q.t])}</h1><p class="qno">ข้อ <b>${G.total-G.queue.length+1}</b> จาก ${G.total}</p></div>
- <div class="say ${body&&q.t!=='mean'?'tall':''}">${hero(q.les,G.res==='yes'?'happy':G.res==='no'?'sad':'idle')}<div class="bub">${q.q?`<p>${task(q.q)}</p>`:''}${body}</div></div><div class="opts">${opts}</div></main>${foot}`}
+ <div class="say ${body?'tall':''}">${hero(q.les,G.res==='yes'?'happy':G.res==='no'?'sad':'idle')}<div class="bub">${q.q?`<p>${task(q.q)}</p>`:''}${body}</div></div><div class="opts">${opts}</div></main>${foot}`}
 
 /* ---------- หน้าเริ่มและหน้าคะแนน ---------- */
 const freshNo=()=>{let n;do n=1+Math.floor(Math.random()*SETS);while(save.board.some(r=>r.set===n));return n};
@@ -640,6 +631,30 @@ function cover(){
  <div class="btns"><button class="big" data-go="quiz">เริ่มเล่น</button></div></div>
  <div class="scene dance" role="img" aria-label="ตัวละครสี่ตัวชูป้าย หรือ ถ้า...แล้ว และ ไม่">${[['if','หรือ','OR'],['for','ถ้า...แล้ว','IF THEN'],['var','และ','AND'],['logic','ไม่','NOT']].map(([id,w,k],i)=>`<figure class="d${i+1}"><span>${w}<small>${k}</small></span>${hero(id,'happy')}</figure>`).join('')}</div></main>`}
 
+/* ---------- หลังบ้าน: QR เข้าเกม ----------
+   เปิดด้วยการพิมพ์ #admin ต่อท้ายที่อยู่เว็บ ไม่มีปุ่มไปหน้านี้ในเกม และไม่มีรหัสผ่าน
+   QR คือลาย 33 x 33 ช่องของที่อยู่ SITE แต่ละคำคือหนึ่งแถว ถ้าเปลี่ยน SITE ต้องสร้างลายใหม่ */
+const NAME='เรียงซูโดโค้ด',SITE='https://naewkwkw-blip.github.io/pseudocode/';
+const QR='3x1n5vj 20c2ngh 2vgsqjh 2v8rl99 2vh8dp9 20gt075 3xbl6yn 7obuo 2bqov4w g9lald o0oaut 26m42e3 27pw0y1 vglx0b 3i2xwwy 2u4l5xu 32nnm1e p61sbs 1vtxy87 2en38bn 3qontz7 1srkdkz 3kmyg3x 1xfq7wo 2fq3qbc g3di1 3x1l6jg 20n3e35 2vd2sjc 2vr8r4q 2vbv1nh 2078gao 3x8as62'.split(' ').map(r=>parseInt(r,36).toString(2).padStart(33,'0'));
+function admin(){
+ G=null;hideTip();
+ app.innerHTML=`<div class="top"><button class="icon" data-go="cover" aria-label="กลับหน้าปก">${ico.back}</button></div>
+ <main class="adm"><img alt="QR ของเกม${NAME} สแกนแล้วเปิด ${SITE}"><div><h1>หลังบ้าน</h1><p>QR ของเกม${NAME} ให้คนอื่นสแกนแล้วเล่นในโทรศัพท์ได้เลย</p><p class="url">${SITE.slice(8)}</p>
+ <div class="btns">${window.claude?'':`<a class="big" id="qsave" download="QR-เกม${NAME}.png">บันทึกรูป QR</a>`}<button class="ghost" id="qcopy">คัดลอกลิงก์</button></div></div></main>`;
+ const img=$('.adm img');poster().then(u=>{img.src=u;if($('#qsave'))$('#qsave').href=u})}
+async function poster(){ // รูป QR ที่มีชื่อเกมติดไปด้วย
+ const c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=1080,H=c.height=1500,m=20,left=(W-41*m)/2,top=292;
+ await Promise.all(['600 118px Mitr','400 46px Mitr'].map(f=>document.fonts.load(f,NAME).catch(()=>0)));
+ const text=(s,y,w,size,col)=>{x.font=`${w} ${size}px Mitr,"Leelawadee UI","Noto Sans Thai",sans-serif`;x.fillStyle=col;x.fillText(s,W/2,y,W-80)};
+ x.textAlign='center';x.fillStyle='#a4dc3f';x.fillRect(0,0,W,H);x.fillStyle='#13211f';x.fillRect(0,H-70,W,70);
+ text('เกม'+NAME,164,600,118,'#14200a');text('สแกนเพื่อเล่นในโทรศัพท์',242,400,46,'#14200a');
+ x.fillStyle='#fff';x.beginPath();x.roundRect(left,top,41*m,41*m,44);x.fill();
+ x.fillStyle='#000';QR.forEach((r,j)=>[...r].forEach((b,i)=>{if(b==='1')x.fillRect(left+(i+4)*m,top+(j+4)*m,m,m)}));
+ text(SITE.slice(8),1172,400,38,'#14200a');
+ await Promise.all(['if','for','var','logic'].map((id,i)=>new Promise(ok=>{const p=new Image();p.onload=()=>{x.drawImage(p,134+i*208,1216,188,228);ok()};p.onerror=ok;
+  p.src='data:image/svg+xml,'+encodeURIComponent(hero(id,'happy').replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="188" height="228"').replaceAll('var(--limb)','#2c4742'))})));
+ return c.toDataURL('image/png')}
+
 /* ---------- ดูโค้ดทำงานทีละบรรทัด ---------- */
 let S=null,timer;
 function trail(src,ins,max=200){
@@ -671,7 +686,7 @@ function stepsOf(q){ // แถบให้เลือกดูในข้อ�
 /* ---------- เส้นทางและเหตุการณ์ ---------- */
 function route(){
  $$('dialog[open]').forEach(d=>d.close());
- if(location.hash!=='#quiz')cover();else if(!G||G.end)quizHome();else return;
+ if(location.hash==='#admin')admin();else if(location.hash!=='#quiz')cover();else if(!G||G.end)quizHome();else return;
  scrollTo(0,0)}
 function go(id){if(location.hash==='#'+id)route();else location.hash=id}
 const tip=document.createElement('div');tip.id='tip';tip.hidden=true;tip.setAttribute('role','status');document.body.append(tip);
@@ -690,6 +705,7 @@ document.addEventListener('click',e=>{
  else if(b.id==='sprev'){stopAuto();move(-1)}
  else if(b.id==='splay'){if(timer){stopAuto();drawSteps()}else{if(S.i===S.r.steps.length-1)S.i=0;timer=setInterval(()=>move(1),1100);drawSteps()}}
  else if(b.dataset.tab){stopAuto();const t=S.tabs[S.tab=+b.dataset.tab];S.i=0;S.r=trail(t.src,t.ins);drawSteps()}
+ else if(b.id==='qcopy')navigator.clipboard.writeText(SITE).then(()=>{b.textContent='คัดลอกแล้ว';setTimeout(()=>b.textContent='คัดลอกลิงก์',1800)},()=>getSelection().selectAllChildren($('.url')));
  else if(b.id==='close')$('#quit').showModal();
  else if(b.id==='stay')$('#quit').close();
  else if(b.id==='leave'){$('#quit').close();go('cover')}
